@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Fetch of Fury</title>
+<meta name="claude:search" content="Fetch of Fury（踢骨喂恶犬）是一款竖屏 3D 弹幕互动派对游戏原型。红蓝两队小人把黄金骨头踢向对方城门，三头恶犬追着骨头啃门。页面内置模拟弹幕、点赞与礼物控制台，可加入阵营、踢球、触发机关。卡通风格，three.js 制作。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M6 2h8v9c0 2 1 2.600 4 3.200 3 .7 4 2.300 4 4.800H6zM6 20.500h16V23H6zM2 8l3-1v2zM1 13l4-1v2z"/></symbol>
+  <symbol id="i-fist" viewBox="0 0 24 24"><path d="M5 6a3 3 0 0 1 5-2 3 3 0 0 1 5 0 3 3 0 0 1 5 2v7c0 3-2 5-4 6H8c-3-1-5-3-5-6v-1c0-2 1-3 3-3h6v3H8v1h7V9H5zM8 20h8v3H8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C4 15 2 11.500 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 3.500-2 7-10 13z"/></symbol>
+  <symbol id="i-rose" viewBox="0 0 24 24"><path d="M12 1c4 1 6 4 6 7s-2.500 6-6 6-6-3-6-6 2-6 6-7zM11 15h2v3c2-3 4-3 6-3 0 3-3 5-6 5v3h-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V4z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 8c2 2 2 6 0 8l1.500 1.500c3-3 3-8 0-11zM19 5l-1 1c4 4 4 8 0 12l1 1c5-5 5-9 0-14z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM15 9l1.500-1.500L19 10l2.500-2.500L23 9l-2.500 2.500L23 14l-1.500 1.500L19 13l-2.500 2.500L15 14l2.500-2.500z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 5h11v3H3zM17 5h4v3h-4zM3 11h4v3H3zM10 11h11v3H10zM3 17h9v3H3zM15 17h6v3h-6z"/></symbol>
+</svg>
+
+<main id="app">
+  <div id="wrap"><section id="stage" aria-label="游戏画面">
+    <canvas id="gl"></canvas>
+    <div class="bar" id="bar0"><em>1</em><div class="hp"><b></b><i></i></div><span class="count">0</span><div class="en"><svg><use href="#i-fist"/></svg><u><i></i></u></div></div>
+    <div id="mid"><div id="clock">3:00</div><div id="pips"><i></i><i></i><i></i></div></div>
+    <div class="bar" id="bar1"><em>2</em><div class="hp"><b></b><i></i></div><span class="count">0</span><div class="en"><svg><use href="#i-fist"/></svg><u><i></i></u></div></div>
+    <div id="feed" aria-hidden="true"></div>
+    <div id="end"><svg viewBox="0 0 120 80"><path d="M8 70 2 18l28 22L60 4l30 36 28-22-6 52z" fill="#ffd21f" stroke="#1b0d24" stroke-width="6" stroke-linejoin="round"/></svg><div id="mvp"></div></div>
+  </section></div>
+
+  <aside id="panel">
+    <div id="me">
+      <button class="r" data-act="red" title="加入红队（键盘 1）"><kbd>1</kbd>红队</button>
+      <button class="k" data-act="kick" title="冲刺重踢（键盘 K）"><svg><use href="#i-boot"/></svg>踢</button>
+      <button class="b" data-act="blue" title="加入蓝队（键盘 2）"><kbd>2</kbd>蓝队</button>
+      <button class="h" data-act="like" aria-label="点赞（键盘 L）" title="点赞（键盘 L）"><svg><use href="#i-heart"/></svg></button>
+      <button class="toggle" data-act="panel" aria-label="展开控制台"><svg><use href="#i-gear"/></svg></button>
+    </div>
+    <div id="more">
+      <header><h1>Fetch of Fury</h1><button data-act="mute" aria-label="静音" title="静音（键盘 M）"></button></header>
+      <div id="log" role="log" aria-label="模拟弹幕"></div>
+      <form id="say"><input type="text" id="text" maxlength="40" placeholder="以观众身份发弹幕：1 / 2 / kick" aria-label="发弹幕" autocomplete="off"><button>发送</button></form>
+      <h2>我送礼物</h2>
+      <div class="row"><button data-act="rose"><svg><use href="#i-rose"/></svg>玫瑰 重踢</button><button data-act="boot"><svg><use href="#i-boot"/></svg>战靴 升阶</button><button data-act="glove"><svg><use href="#i-fist"/></svg>拳套 充能</button></div>
+      <h2>模拟弹幕</h2>
+      <label class="line"><input type="checkbox" id="auto" checked>自动发弹幕</label>
+      <label class="line">流量<input type="range" id="rate" min="1" max="30" value="6"><output id="rateV">6 条/秒</output></label>
+      <label class="line">红 : 蓝<input type="range" id="bias" min="0" max="100" value="50"><output id="biasV">50 : 50</output></label>
+      <div class="row"><button data-act="stormRed" class="r">红队刷屏</button><button data-act="stormBlue" class="b">蓝队刷屏</button></div>
+      <h2>机关测试</h2>
+      <div class="row"><button data-act="tnt">TNT 桶</button><button data-act="geyser">间歇泉</button><button data-act="fists">拳套充满</button><button data-act="phase">下一阶段</button><button data-act="restart">重开一局</button></div>
+      <p>按 H 隐藏控制台，只留直播画面。</p>
+    </div>
+  </aside>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
